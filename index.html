@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Wovenu · Software and app development</title>
+<meta name="description" content="Anthony Wovenu is a sole proprietorship in Aliso Viejo, California building Mac apps, automation and AI assistant tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--ink:#16233F;--text:#2E3440;--muted:#525C6B;--accent:#0B6464;--line:#D6DCE4;color-scheme:light}
+:root[data-theme="dark"]{--bg:#12161D;--ink:#EEF2F7;--text:#D9DFE7;--muted:#A7B0BD;--accent:#6CCFCF;--line:#2C3440;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161D;--ink:#EEF2F7;--text:#D9DFE7;--muted:#A7B0BD;--accent:#6CCFCF;--line:#2C3440;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:12vh 1.5rem 4rem}
+h1{font-weight:800;font-size:clamp(3.2rem,12vw,6.5rem);line-height:.92;letter-spacing:-.035em;color:var(--ink);margin:0 0 1.5rem}
+.lede{font-size:1.3rem;line-height:1.45;max-width:32rem;margin:0 0 4rem;color:var(--ink)}
+h2{font-size:1.05rem;font-weight:700;color:var(--ink);margin:0 0 .75rem}
+section{border-top:1px solid var(--line);padding:1.75rem 0;display:grid;grid-template-columns:10rem 1fr;gap:1rem}
+section p,section ul{margin:0}
+ul{padding:0;list-style:none}
+li+li{margin-top:.5rem}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{max-width:46rem;margin:0 auto;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.theme{display:flex;gap:.25rem}
+.theme button{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.2rem .7rem;cursor:pointer}
+.theme button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+@media (max-width:560px){section{grid-template-columns:1fr;gap:.25rem}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Anthony<br>Wovenu</h1>
+  <p class="lede">Software and app development. A one-person shop in Aliso Viejo, California, building tools that take busywork off people's plates.</p>
+
+  <section>
+    <h2>What I build</h2>
+    <ul>
+      <li>Mac apps and device management for small teams</li>
+      <li>Phone and text assistants that handle routine calls and messages</li>
+      <li>Home and office automation that runs on hardware you own</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <p>Small projects, built and supported directly by me. Your data stays on your systems wherever possible, and nothing goes out in your name without your sign-off.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p><a href="mailto:admin@eypeon.com">admin@eypeon.com</a></p>
+  </section>
+</main>
+<footer>
+  <span>Anthony Wovenu, sole proprietor. Aliso Viejo, California.</span>
+  <div class="theme" role="group" aria-label="Color theme">
+    <button data-t="auto">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button>
+  </div>
+</footer>
+<script>
+const root=document.documentElement,btns=document.querySelectorAll('.theme button');
+function set(t){if(t==='auto'){root.removeAttribute('data-theme');localStorage.removeItem('theme')}else{root.dataset.theme=t;localStorage.setItem('theme',t)}btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+btns.forEach(b=>b.onclick=()=>set(b.dataset.t));set(localStorage.getItem('theme')||'auto');
+</script>
+</body>
+</html>
